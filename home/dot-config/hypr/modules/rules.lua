@@ -44,6 +44,7 @@ hl.window_rule({
 	match = { class = "^(reminder-tui)$" },
 	float = true,
 	size = { "600", "453" },
+	opacity = "0.96 0.96",
 })
 
 hl.window_rule({
@@ -70,8 +71,13 @@ hl.window_rule({
 -- Workspace rules
 
 hl.workspace_rule({
-	workspace = "r[1-2]",
+	workspace = "1",
 	layout = "scrolling",
+})
+
+hl.workspace_rule({
+	workspace = "2",
+	layout = "dwindle",
 })
 
 hl.workspace_rule({
@@ -88,7 +94,6 @@ hl.workspace_rule({
 
 hl.layer_rule({
 	match = { namespace = "noctalia-bar-main" },
-	blur = true,
 })
 
 hl.layer_rule({

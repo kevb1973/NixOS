@@ -34,7 +34,7 @@ EOF
 
 case "$selection" in
 "AT Reminders")
-  kitty --detach --app-id atd-manager -- fish -c at-rm &
+  kitty --detach --app-id atd-manager -- tv atq &
   ;;
 "Color Picker")
   hyprpicker -f hex -a

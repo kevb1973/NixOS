@@ -1,12 +1,12 @@
 [metadata]
-name = "atq"
+name        = "atq"
 description = "A channel to see details of scheduled commands"
 
 [source]
-command = "atq | sort -r"
+command = "atq | sort -k6,6n -k3,3M -k4,4n -k5,5"
 
 [preview]
-command = "at -c $(echo '{}' | awk -F ' ' '{print $1}') | tail -3"
+command = "at -c (echo '{}' | awk -F ' ' '{print $1}') | tail -3"
 
 [ui]
 layout = "portrait"
@@ -16,5 +16,5 @@ Delete = "actions:remove"
 
 [actions.remove]
 description = "Remove the selected command"
-command = "at -d $(echo '{}' | awk -F ' ' '{print $1}') | tail -3"
-mode = "execute"
+command     = "at -d (echo '{}' | awk -F ' ' '{print $1}') | tail -3"
+mode        = "execute"

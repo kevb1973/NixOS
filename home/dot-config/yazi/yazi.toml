@@ -51,7 +51,7 @@ img_view = [
 prepend_rules = [
   # { url = "*.md", use = [ "markdown", "edit", ] },
   { url = "*.pdf", use = "pdf_view" },
-  { url = "*.md", use = "md_view" },
+  { url = "*.md", use = ["edit", "md_view"] },
   { url = "bulk-rename.txt", use = "bulk-rename" },
   { mime = "image/*", use = "img_view" },
 ]

@@ -16,9 +16,13 @@ map("n", "<C-j>", "<cmd>resize -2<cr>", { desc = "Decrease Window Height" })
 map("n", "<C-h>", "<cmd>vertical resize -2<cr>", { desc = "Decrease Window Width" })
 map("n", "<C-l>", "<cmd>vertical resize +2<cr>", { desc = "Increase Window Width" })
 
--- Switch tabs with <ctrl> left/right
+-- Switch buffers with <ctrl> left/right
 map("n", "<S-Left>", "[b", { desc = "Previous Buffer", remap = true })
 map("n", "<S-Right>", "]b", { desc = "Next Buffer", remap = true })
+
+-- Move buffer in bufferline with <ctrl><shift> left/right
+map("n", "<C-S-Left>", "<cmd>BufferLineMovePrev<cr>", { desc = "Move Buffer Left", remap = true })
+map("n", "<C-S-Right>", "<cmd>BufferLineMoveNext<cr>", { desc = "Move Buffer Right", remap = true })
 
 -- Move selection with mini.move
 map({ "n", "v" }, "<A-Up>", "<A-k>", { desc = "Move Selection Up", remap = true })

@@ -5,7 +5,7 @@
 # menu and terminal
 "SUPER+Return"       = "spawn,kitty"
 "SUPER+Alt+Return"   = "spawn,kitty --app-id=kitty-session --session ~/.config/kitty/default.kitty-session"
-"SUPER+SHIFT+Return" = "spawn,nautilus"
+"SUPER+SHIFT+Return" = "spawn,strata"
 "SUPER+SHIFT+x"      = "killclient"
 
 # tools

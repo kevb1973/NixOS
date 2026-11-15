@@ -1,6 +1,7 @@
 (defcfg
   process-unmapped-keys yes
   movemouse-smooth-diagonals yes
+  danger-enable-cmd yes
 )
 
 (defvirtualkeys
@@ -52,6 +53,7 @@
   ;; 1 tap fast scroll
   ;; 2 tap return to mouse-mode
   td3 (tap-dance 300 (@msrf @ms2))
+  jmp (cmd wl-kbptr -o modes=floating -o mode_floating.source=detect)
 )
 
 (defalias
@@ -82,27 +84,27 @@
 (deflayer mouse-spd-1
 _     _    _    _    _    _    _    _    _    _    _    _    _
 _     _  @ms2 @ms3   _    _    _    _    _    _    _    _    _    _
-_     _  @fst @slw  mmid  _    _    _    _    _    _    _  mmid mrgt               @ms↑ @sp1↑ @msf↑
-@msq  _    _    _   mlft mrgt  _    _    _    _    _    _  mlft                    @sp1← mlft @sp1→
-@mst  _    _    _    _    _    _    _    _  lrld  @hfw  @td2          @sp1↑        @ms↓ @sp1↓ @msf↓
+_     _  @fst @slw  mmid  _    _    _    _    _    _    _  mmid mrgt               _   _   _
+@msq  _    _    _   mlft mrgt  _    _    _    _    _    _  mlft                    _   _   _
+@mst  _    _    _   @jmp  _    _    _    _  lrld  @hfw  @td2          @sp1↑        _   _   _
 _     _    _             @mss                     @hbk         @sp1←  @sp1↓ @sp1→
 )
 
 (deflayer mouse-spd-2
 _     _    _    _    _    _    _    _    _    _    _    _    _
 _   @ms1   _  @ms3   _    _    _    _    _    _    _    _    _    _
-_     _  @fst @slw  mmid  _    _    _    _    _    _    _  mmid mrgt               @ms↑ @sp2↑ @msf↑
-@msq  _    _    _   mlft mrgt  _    _    _    _    _    _  mlft                    @sp2← mlft @sp2→
-@mst  _    _    _    _    _    _    _    _  lrld  @hfw  @td2           @sp2↑       @ms↓ @sp2↓ @msf↓
+_     _  @fst @slw  mmid  _    _    _    _    _    _    _  mmid mrgt               _   _   _
+@msq  _    _    _   mlft mrgt  _    _    _    _    _    _  mlft                    _   _   _
+@mst  _    _    _   @jmp  _    _    _    _  lrld  @hfw  @td2           @sp2↑       _   _   _
 _     _    _              @mss                     @hbk         @sp2←  @sp2↓ @sp2→
 )
 
 (deflayer mouse-spd-3
  _    _    _    _    _    _    _    _    _    _    _    _    _
  _  @ms1 @ms2   _    _    _    _    _    _    _    _    _    _    _
- _    _  @fst @slw  mmid  _    _    _    _    _    _    _   mmid mrgt              @ms↑ @sp3↑ @msf↑
- @msq _    _    _   mlft mrgt  _    _    _    _    _    _   mlft                   @sp3← mlft @sp3→
- @mst _    _    _    _    _    _    _    _  lrld  @hfw  @td2          @sp3↑        @ms↓ @sp3↓ @msf↓
+ _    _  @fst @slw  mmid  _    _    _    _    _    _    _   mmid mrgt              _   _   _
+ @msq _    _    _   mlft mrgt  _    _    _    _    _    _   mlft                   _   _   _
+ @mst _    _    _   @jmp  _    _    _    _  lrld  @hfw  @td2          @sp3↑        _   _   _
  _    _    _             @mss                     @hbk         @sp3←  @sp3↓ @sp3→
  )
 

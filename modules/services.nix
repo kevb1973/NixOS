@@ -41,7 +41,7 @@
       # enable = false; # disable ALL display managers
       # autoLogin.enable = false;
       # autoLogin.user = "kev";
-      defaultSession = "hyprland";
+      defaultSession = "mango";
       gdm.enable = false;
       lemurs = {
         enable = false;

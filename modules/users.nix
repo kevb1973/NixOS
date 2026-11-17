@@ -42,7 +42,7 @@
         btrfs-progs
         cacert
         cachix
-        # calibre
+        calibre
         # cargo
         cava # Terminal audio visualizer
         cliphist # Clipboard manager (for DankMaterialShell)

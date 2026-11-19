@@ -12,8 +12,8 @@ launch --hold jjui
 new_tab Music
 launch --hold rmpc
 
-new_tab Hyprland
-cd ~/Code/Hyprland/
+new_tab Mango
+cd ~/Code/mango/
 launch --hold jjui
 
 new_tab Noctalia

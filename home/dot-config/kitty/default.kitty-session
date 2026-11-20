@@ -20,3 +20,7 @@ new_tab Noctalia
 cd ~/Code/noctalia
 launch --hold jjui
 
+new_tab Mandara
+cd ~/Code/mandara/
+launch --hold jjui
+

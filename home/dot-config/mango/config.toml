@@ -4,11 +4,11 @@ exec_once = [
   "ydotoold",
   "kanata-tray",
   "noctalia -d",
-  "zen-beta",
-  # kitty --app-id=kitty-session -- zellij",
+  "superproductivity",
   "neovide",
   "kitty --app-id=kitty-session --session ~/.config/kitty/default.kitty-session",
-  "superproductivity",
+  "zen-beta",
+  # kitty --app-id=kitty-session -- zellij",
 ]
 
 circle_layout         = ["scroller", "fair"]

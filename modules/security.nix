@@ -1,6 +1,7 @@
 _:
 {
   security = {
+    pam.services.sddm.enableGnomeKeyring = true;
     polkit = {
       enable = true;
       extraConfig = ''

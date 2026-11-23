@@ -131,6 +131,7 @@
         qalculate-gtk
         ripgrep
         rmpc # nice alternative to ncmpcpp
+        rufin # GUI MPD front end
         # satty # Screenshot Editor
         seahorse # GUI for system passwords
         serpl # Neat tui find/replace in project

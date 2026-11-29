@@ -26,7 +26,7 @@
         "audio/flac" = "vlc.desktop";
         "audio/mpeg" = "vlc.desktop";
         "image/png" = "feh.desktop";
-        "inode/directory" = "nnn.desktop";
+        "inode/directory" = "io.github.lgse.Strata.desktop";
         "text/*" = "neovide.desktop";
         "text/css" = "neovide.desktop";
         "text/html" = "zen-beta.desktop";

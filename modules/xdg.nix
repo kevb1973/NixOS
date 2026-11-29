@@ -2,7 +2,10 @@
 {
   xdg = {
     portal = {
-      config.common.default = "*"; # Needed for xdg-desktop-portal
+      config.common = {
+        default = "*"; # Needed for xdg-desktop-portal
+        "org.freedesktop.portal.FileChooser" = "strata";
+      };
       enable = true;
       xdgOpenUsePortal = true;
       extraPortals = with pkgs; [

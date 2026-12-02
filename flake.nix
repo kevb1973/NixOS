@@ -4,23 +4,23 @@
   inputs = {
     nixpkgs.url = "https://nixos.org/channels/nixos-unstable/nixexprs.tar.zst";
     # hyprland.url = "github:hyprwm/Hyprland";
-    umbriel.url = "git+https://github.com/noctalia-dev/umbriel";
+    # umbriel.url = "git+https://github.com/noctalia-dev/umbriel";
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    # mango = {
-    #   url = "github:mangowm/mango";
-    #   inputs.nixpkgs.follows = "nixpkgs";
-    # };
+    mango = {
+      url = "github:mangowm/mango";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
     {
       nixpkgs,
       home-manager,
-      # mango,
-      umbriel,
+      mango,
+      # umbriel,
       ...
     }@inputs:
     {
@@ -30,8 +30,8 @@
           system = "x86_64-linux";
           modules = [
             ./configuration.nix
-            # mango.nixosModules.mango
-            umbriel.nixosModules.default
+            mango.nixosModules.mango
+            # umbriel.nixosModules.default
             home-manager.nixosModules.home-manager
             {
               home-manager = {

@@ -131,12 +131,13 @@ is_floating = 1
 width       = 1200
 height      = 1370
 
-# [[rule.window_rule]]
-# app_id      = "zen-beta"
+[[rule.window_rule]]
+app_id = "zen-beta"
 # title       = "Little Zen"
 # is_floating = 1
 # width       = 1200
 # height      = 1370
+scroller_proportion = 1.0
 
 # Kagi Assistant PWAFFPWA-
 [[rule.window_rule]]

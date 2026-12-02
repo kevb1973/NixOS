@@ -1,0 +1,206 @@
+#!/usr/bin/env bash
+# remind_mgr - view, reschedule, edit or delete reminders queued with at(1)
+# GUI: zenity (GTK4 / Wayland).  Needs at + atd.
+set -uo pipefail
+
+SEP=$'\x1f'          # field separator
+
+# ------------------------------------------------------------- helpers
+shq()   { printf "'%s'" "$(printf '%s' "$1" | sed "s/'/'\\\\''/g")"; }
+b64()   { printf '%s' "$1" | base64 | tr -d '\n'; }
+unb64() { printf '%s' "$1" | base64 -d 2>/dev/null || true; }
+warn()  { zenity --warning --title="Reminder" --text="$1" --width=420 >/dev/null 2>&1 || true; }
+
+# "2:30 pm" -> "14:30"
+to24() {
+  local raw h m typed mer hh mm
+  raw=$(printf '%s' "${1:-}" | tr -d '[:space:]')
+  [[ $raw =~ ^([0-9]{1,2}):([0-9]{1,2})([APap][Mm]?)?$ ]] || return 1
+  h=${BASH_REMATCH[1]}; m=${BASH_REMATCH[2]}; typed=${BASH_REMATCH[3]}
+  [ -n "$typed" ] || return 1
+  mer=$(printf '%s' "$typed" | tr '[:lower:]' '[:upper:]')
+  [ "$mer" = AM ] || [ "$mer" = PM ] || return 1
+  (( 10#$h >= 1 && 10#$h <= 12 )) || return 1
+  mm=$((10#$m)); (( mm <= 59 )) || return 1
+  if [ "$mer" = AM ]; then hh=$((10#$h % 12)); else hh=$((10#$h % 12 + 12)); fi
+  printf '%02d:%02d' "$hh" "$mm"
+}
+
+# "14:30" -> "2:30 PM"
+to12() {
+  local h=$((10#$1)) m=$((10#$2)) mer
+  if   [ "$h" -eq 0 ];  then h=12; mer=AM
+  elif [ "$h" -lt 12 ]; then mer=AM
+  elif [ "$h" -eq 12 ]; then mer=PM
+  else h=$((h-12)); mer=PM; fi
+  printf '%d:%02d %s' "$h" "$m" "$mer"
+}
+
+# Body stored in the at job: two marker comments (read back by this
+# script) plus the line that actually runs.
+job_body() {
+  printf '# remind-tui-title %s\n# remind-tui-message %s\nnotify-snooze %s %s\n' \
+    "$(b64 "$1")" "$(b64 "$2")" "$(shq "$1")" "$(shq "$2")"
+}
+
+# Jobs made before the markers existed look like:
+#   notify-snooze 'title' 'message'
+# Split those; return 1 if the shape is unexpected.
+legacy_split() {
+  local body=$1 a b
+  local pat="^notify-snooze ('([^']|'\\\\'')*') ('([^']|'\\\\'')*')"
+  [[ $body =~ $pat ]] || return 1
+  a=${BASH_REMATCH[2]}; b=${BASH_REMATCH[4]}
+  a=${a//"'\\''"/"'"}
+  b=${b//"'\\''"/"'"}
+  printf '%s%s%s' "$a" "$SEP" "$b"
+}
+
+# ------------------------------------------------------------ job table
+JOB_IDS=(); JOB_WHEN=(); JOB_PREVIEW=(); JOB_TITLE=(); JOB_MSG=(); JOB_BODY=(); JOB_MODE=()
+
+load_jobs() {
+  local q id rest when body mode title msg preview split
+  q=$(atq -o "%Y-%m-%d %H:%M" 2>/dev/null) || q=$(atq 2>/dev/null || true)
+  [ -n "$q" ] || return 0
+  while read -r id rest; do
+    [ -n "${id:-}" ] || continue
+    case $id in *[!0-9]*) continue ;; esac
+    when=$(printf '%s %s\n' "$id" "$rest" \
+           | grep -oE '[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}' | head -n1)
+    body=$(at -c "$id" 2>/dev/null || true)
+    mode=raw; title=""; msg="$body"
+    if printf '%s\n' "$body" | grep -q '^# remind-tui-title '; then
+      local tb mb
+      tb=$(printf '%s\n' "$body" | sed -n 's/^# remind-tui-title //p'   | head -n1)
+      mb=$(printf '%s\n' "$body" | sed -n 's/^# remind-tui-message //p' | head -n1)
+      mode=known; title=$(unb64 "$tb"); msg=$(unb64 "$mb")
+    elif split=$(legacy_split "$body"); then
+      mode=known
+      title=${split%%"$SEP"*}; msg=${split#*"$SEP"}
+    fi
+    preview=$(printf '%s' "${title:+$title - }$msg" | tr '\n\t' '  ')
+    preview=${preview#notify-snooze }
+    preview=$(printf '%s' "$preview" | cut -c1-80)
+    JOB_IDS+=("$id"); JOB_WHEN+=("$when");   JOB_PREVIEW+=("$preview")
+    JOB_TITLE+=("$title"); JOB_MSG+=("$msg"); JOB_BODY+=("$body"); JOB_MODE+=("$mode")
+  done <<< "$q"
+}
+
+# Replace job $idx with a fresh one at $2 $3, then drop the old one.
+recreate() {                       # idx  time24  date
+  local idx=$1 time24=$2 date=$3 body
+  if [ "${JOB_MODE[$idx]}" = known ]; then
+    body=$(job_body "${JOB_TITLE[$idx]}" "${JOB_MSG[$idx]}")
+  else
+    body=${JOB_BODY[$idx]}
+  fi
+  if printf '%s\n' "$body" | at "$time24 $date" >/dev/null 2>&1; then
+    atrm "${JOB_IDS[$idx]}" >/dev/null 2>&1 || true
+    return 0
+  fi
+  return 1
+}
+
+# ---------------------------------------------------------------- main
+main() {
+  command -v zenity >/dev/null || { echo "zenity not found" >&2; exit 1; }
+  command -v at     >/dev/null || { echo "at not found" >&2; exit 1; }
+
+  load_jobs
+  if [ ${#JOB_IDS[@]} -eq 0 ]; then
+    zenity --info --title="Reminders" --text="No reminders are scheduled." \
+           --width=360 >/dev/null 2>&1 || true
+    return 0
+  fi
+
+  local rows=() i sel idx=-1
+  for i in "${!JOB_IDS[@]}"; do
+    rows+=("${JOB_IDS[$i]}$SEP${JOB_WHEN[$i]}$SEP${JOB_PREVIEW[$i]}")
+  done
+
+  sel=$(zenity --list --radiolist --title="Reminders" \
+          --text="Select a reminder" --width=760 --height=420 \
+          --separator="$SEP" --column="Job" --column="When" --column="Reminder" \
+          "${rows[@]}") || return 0
+
+  for i in "${!JOB_IDS[@]}"; do
+    [ "${JOB_IDS[$i]}" = "$sel" ] && { idx=$i; break; }
+  done
+  if [ "$idx" -lt 0 ]; then
+    for i in "${!JOB_IDS[@]}"; do
+      [ "${JOB_PREVIEW[$i]}" = "$sel" ] && { idx=$i; break; }
+    done
+  fi
+  [ "$idx" -ge 0 ] || return 0
+
+  local act action
+  act=$(zenity --list --radiolist --title="Reminder #${JOB_IDS[$idx]}" \
+        --text="What would you like to do?" --width=470 --height=250 \
+        --column="What" --column="Key" --hide-column=2 \
+        "Change the date and time" reschedule \
+        "Edit the message text"       message \
+        "Delete this reminder"        delete \
+        "Cancel"                      cancel) || return 0
+
+  case "$act" in
+    reschedule|"Change the date and time") action=reschedule ;;
+    message|"Edit the message text")       action=message ;;
+    delete|"Delete this reminder")         action=delete ;;
+    *) return 0 ;;
+  esac
+
+  case $action in
+  reschedule)
+      local when=${JOB_WHEN[$idx]} dpart tpart y m d ndate raw24 ntime24 epoch t12
+      dpart=${when%% *}; tpart=${when##* }
+      if [[ $dpart =~ ^([0-9]{4})-([0-9]{2})-([0-9]{2})$ ]]; then
+        y=${BASH_REMATCH[1]}; m=${BASH_REMATCH[2]}; d=${BASH_REMATCH[3]}
+      else
+        y=$(date +%Y); m=$(date +%m); d=$(date +%d)
+      fi
+      ndate=$(zenity --calendar --title="Reminder #${JOB_IDS[$idx]}" --text="New date:" \
+               --year "$y" --month "$m" --day "$d" \
+               --date-format="%Y-%m-%d" --width=380) || return 0
+      if [[ $tpart =~ ^([0-9]{1,2}):([0-9]{2})$ ]]; then
+        t12=$(to12 "${BASH_REMATCH[1]}" "${BASH_REMATCH[2]}")
+      else
+        t12=$(to12 "$(date +%H)" "$(date +%M)")
+      fi
+      raw24=$(zenity --entry --title="Reminder #${JOB_IDS[$idx]}" \
+                --text="New time (h:mm AM/PM):" --entry-text "$t12" --width=380) || return 0
+      ntime24=$(to24 "$raw24") || { warn "Time must look like 2:30 PM."; return 0; }
+      epoch=$(date -d "$ndate $ntime24" +%s 2>/dev/null) || { warn "That date is not valid."; return 0; }
+      if [ "$epoch" -le "$(date +%s)" ]; then warn "That time is in the past."; return 0; fi
+      recreate "$idx" "$ntime24" "$ndate" || warn "Could not reschedule the reminder."
+      ;;
+
+  message)
+      local tmp newmsg when dpart tpart
+      tmp=$(mktemp)
+      printf '%s' "${JOB_MSG[$idx]}" > "$tmp"
+      newmsg=$(zenity --text-info --editable --title="Reminder #${JOB_IDS[$idx]}" \
+                 --text="Message:" --filename="$tmp" --width=520 --height=260) \
+               || { rm -f "$tmp"; return 0; }
+      rm -f "$tmp"
+      when=${JOB_WHEN[$idx]}; dpart=${when%% *}; tpart=${when##* }
+      if [ "$dpart" = "$when" ] || [ -z "$tpart" ]; then
+        warn "Cannot work out the old time - use 'Change the date and time' instead."
+        return 0
+      fi
+      if [ "${JOB_MODE[$idx]}" = known ]; then JOB_MSG[$idx]=$newmsg
+      else                                    JOB_BODY[$idx]=$newmsg; fi
+      recreate "$idx" "$tpart" "$dpart" || warn "Could not update the reminder."
+      ;;
+
+  delete)
+      if zenity --question --title="Reminder #${JOB_IDS[$idx]}" --width=420 \
+           --text="Delete this reminder?\n\n${JOB_PREVIEW[$idx]}" >/dev/null 2>&1; then
+        atrm "${JOB_IDS[$idx]}" >/dev/null 2>&1 || warn "Could not delete job ${JOB_IDS[$idx]}."
+      fi
+      ;;
+  esac
+}
+
+main
+

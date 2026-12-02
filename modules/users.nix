@@ -172,6 +172,7 @@
         ydotool # Using to autopaste emojis (bemoji)
         yt-dlp 
         zellij
+        zenity
         zoxide
         (mpv.override { 
           scripts = [

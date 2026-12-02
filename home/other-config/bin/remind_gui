@@ -1,0 +1,195 @@
+#!/usr/bin/env bash
+# Shortcut to add a one off notification using atd
+# Calls notify-snooze script which wraps notify-send with snooze options
+#
+# GUI: zenity 4.2.2 (GTK4 / Wayland)
+#   Needs --add-multiline-entry (new in zenity 4.2) and --add-combo.
+#
+# The scheduled job carries two inert comment lines holding the title and
+# message in base64.  Comments are ignored by /bin/sh, so the job still
+# runs exactly as before, but remind_mgr can now read the fields back.
+
+TITLE="${1-}"
+MESSAGE="${2-}"
+DATE=""
+TIME12=""     # e.g. "2:30"
+MERIDIAN=""   # "AM" or "PM"
+TIME12FULL="" # e.g. "2:30 PM"
+TIME24=""     # e.g. "14:30"
+
+if [ -z "$TITLE" ]; then TITLE="Reminder"; fi
+
+set -e
+
+SEP=$'\x1f' # rare separator between form fields
+
+# ---------------------------------------------------------------- helpers
+
+# Quote a string as ONE shell word for the at-job.
+# 'it's'  ->  'it'\''s'
+shq() {
+  printf "'%s'" "$(printf '%s' "$1" | sed "s/'/'\\\\''/g")"
+}
+
+# Base64 without newlines, for embedding in a job comment.
+b64() {
+  printf '%s' "$1" | base64 | tr -d '\n'
+}
+
+# Zenity's --warning text is Pango markup, so escape & < >.
+esc() {
+  printf '%s' "$1" | sed -e 's/&/\&amp;/g' -e 's/</\&lt;/g' -e 's/>/\&gt;/g'
+}
+
+warn() {
+  zenity --warning --title="Reminder" --text="$(esc "$1")" --width=420 \
+    >/dev/null 2>&1 || true
+}
+
+# 12-hour -> 24-hour HH:MM.  Accepts "2:30 PM", "2:30pm", "12:00 AM".
+to24() {
+  local raw h m typed mer hh mm
+  raw=$(printf '%s' "${1:-}" | tr -d '[:space:]')
+  if [[ ! $raw =~ ^([0-9]{1,2}):([0-9]{1,2})([APap][Mm]?)?$ ]]; then
+    return 1
+  fi
+  h=${BASH_REMATCH[1]}
+  m=${BASH_REMATCH[2]}
+  typed=${BASH_REMATCH[3]}
+  if [ -z "$typed" ]; then
+    return 1
+  fi
+  mer=$(printf '%s' "$typed" | tr '[:lower:]' '[:upper:]')
+  if [ "$mer" != "AM" ] && [ "$mer" != "PM" ]; then
+    return 1
+  fi
+  if ! ((10#$h >= 1 && 10#$h <= 12)); then
+    return 1
+  fi
+  mm=$((10#$m))
+  if ! ((mm >= 0 && mm <= 59)); then
+    return 1
+  fi
+  if [ "$mer" = "AM" ]; then
+    hh=$((10#$h % 12))
+  else
+    hh=$((10#$h % 12 + 12))
+  fi
+  printf '%02d:%02d' "$hh" "$mm"
+}
+
+# The form returns the clock time and the meridiem separately.
+# If the user typed "pm" into the time box, that wins.
+current_time12() {
+  if [[ "$TIME12" =~ [APap][Mm]? ]]; then
+    printf '%s' "$TIME12"
+  else
+    printf '%s' "$TIME12 $MERIDIAN"
+  fi
+}
+
+# --------------------------------------------------------- the one window
+run_form() {
+  local out rest
+  out=$(zenity --forms \
+    --title="Create a Reminder" \
+    --text="Tab moves between fields" \
+    --width=520 --height=560 \
+    --separator="$SEP" \
+    --forms-date-format="%Y-%m-%d" \
+    --add-entry="Title" \
+    --add-calendar="Date" \
+    --add-entry="Time (h:mm)" \
+    --add-combo="AM/PM" \
+    --combo-values="AM|PM" \
+    --add-multiline-entry="Message") || return 1
+
+  rest=$out
+  TITLE=${rest%%"$SEP"*}
+  rest=${rest#*"$SEP"}
+  DATE=${rest%%"$SEP"*}
+  rest=${rest#*"$SEP"}
+  TIME12=${rest%%"$SEP"*}
+  rest=${rest#*"$SEP"}
+  MERIDIAN=${rest%%"$SEP"*}
+  MESSAGE=${rest#*"$SEP"}
+}
+
+# ------------------------------------------------- single-field re-asks
+ask_title() {
+  TITLE=$(zenity --entry --title="Create a Reminder" --text="Title:" \
+    --entry-text="$TITLE" --width=400) || return 1
+}
+
+ask_message() {
+  local tmp out
+  tmp=$(mktemp)
+  printf '%s' "$MESSAGE" >"$tmp"
+  out=$(zenity --text-info --editable --title="Create a Reminder" --text="Message:" \
+    --filename="$tmp" --width=480 --height=220) || {
+    rm -f "$tmp"
+    return 1
+  }
+  rm -f "$tmp"
+  MESSAGE=$out
+}
+
+ask_date() {
+  DATE=$(zenity --calendar --title="Create a Reminder" --text="Date:" \
+    --date-format="%Y-%m-%d" --width=400) || return 1
+}
+
+# The forms dialog cannot pre-fill fields, so this fallback asks for the
+# clock time and the meridiem together.
+ask_time() {
+  local v
+  v=$(zenity --entry --title="Create a Reminder" --text="Time (h:mm AM/PM)" \
+    --entry-text="$TIME12FULL" --width=400) || return 1
+  TIME12FULL=$v
+}
+
+# ------------------------------------------------------------------- main
+run_form || exit 0
+
+while [ -z "$TITLE" ]; do
+  warn "Please enter a title."
+  ask_title || exit 0
+done
+
+while [ -z "$MESSAGE" ]; do
+  warn "Please enter a message."
+  ask_message || exit 0
+done
+
+while :; do
+  # --- time ---
+  if ! TIME24=$(to24 "$(current_time12)"); then
+    warn "Time must look like 2:30 PM."
+    ask_time || exit 0
+    TIME12=$TIME12FULL
+    MERIDIAN=""
+    continue
+  fi
+
+  # --- date (must be in the future) ---
+  if ! when=$(date -d "$DATE $TIME24" +%s 2>/dev/null) || [ "$when" -le "$(date +%s)" ]; then
+    warn "Pick a date and time in the future."
+    ask_date || exit 0
+    continue
+  fi
+
+  # --- schedule ---
+  # The two # lines are comments: /bin/sh ignores them, but they let
+  # remind_mgr read the title and message back out of the queued job.
+  if printf '# remind-tui-title %s\n# remind-tui-message %s\nnotify-snooze %s %s\n' \
+    "$(b64 "$TITLE")" "$(b64 "$MESSAGE")" \
+    "$(shq "$TITLE")" "$(shq "$MESSAGE")" |
+    at "$TIME24 $DATE" >/dev/null 2>&1; then
+    # No confirmation dialog.  For a transient desktop notification instead:
+    # notify-send "Reminder added" "$TITLE - $DATE $TIME24"
+    exit 0
+  fi
+
+  warn "Could not schedule the reminder. Check the time and that atd is running."
+  exit 1
+done

@@ -30,7 +30,7 @@
 "SUPER+Right" = "focusdir,right"
 "SUPER+Up"    = "focusdir,up"
 "SUPER+Down"  = "focusdir,down"
-"SUPER+Tab"   = "overcircle,prev"
+"SUPER+Tab"   = "togglejump"
 # "SUPER+Tab" = "spawn,mango-noctalia-window-switcher"
 "SUPER+Shift+Tab" = "overcircle,next"
 

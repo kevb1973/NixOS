@@ -7,7 +7,7 @@ exec_once = [
   "superproductivity",
   "neovide",
   "kitty --app-id=kitty-session --session ~/.config/kitty/default.kitty-session",
-  "zen-beta",
+  # "zen-beta",
   # kitty --app-id=kitty-session -- zellij",
 ]
 

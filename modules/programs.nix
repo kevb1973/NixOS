@@ -56,7 +56,7 @@
       enableFishIntegration = true;
     };
 
-    umbriel.enable = false;
+    umbriel.enable = true;
 
     nix-ld = {
       enable = true;

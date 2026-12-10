@@ -6,8 +6,8 @@ set -euo pipefail
 selection=$(
   noctalia dmenu -p "Choose Script" <<'EOF'
 Noctalia Restart
-Hyprland Docs
 AT Reminders
+Update Zen
 Update Noctalia
 Update jjui
 Stopwatch
@@ -47,9 +47,8 @@ case "$selection" in
   # kitty --detach markless /etc/nix/inputs/nixpkgs/nixos/doc/manual/
   viv /etc/nix/inputs/nixpkgs/nixos/doc/manual/
   ;;
-"Hyprland Docs")
-  # kitty --detach markless /etc/nix/inputs/nixpkgs/nixos/doc/manual/
-  viv ~/Code/hyprland-wiki/content/
+"Update Zen")
+  kitty --detach --app-id float zen-browser-update
   ;;
 "Nixpkgs Docs")
   # kitty --detach markless /etc/nix/inputs/nixpkgs/doc/

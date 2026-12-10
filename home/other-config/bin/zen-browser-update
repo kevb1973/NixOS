@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+
+# Check for updates: zen-browser-flake
+
+CURRENT=$(cat ~/.nix-profile/manifest.json | jq -r '.elements."zen-browser-flake".url' | awk -F'/' '{split($NF,a,"?"); print a[1]}')
+REMOTE=$(nix flake metadata --json github:0xc000022070/zen-browser-flake | jq -r '.revision')
+
+if [ -z "$CURRENT" ] || [ -z "$REMOTE" ]; then
+  echo "Error: Failed to fetch version info" >&2
+  exit 1
+fi
+
+if [ "$CURRENT" != "$REMOTE" ]; then
+  # notify-send "Zen Browser Update" "Revision: ${REMOTE:0:7} available!"
+  echo "Zen Browser Update Available! 🙂️"
+  echo "Updating..."
+  nix profile upgrade zen-browser-flake
+else
+  echo "--------------"
+  echo " No Update ☹️ "
+  echo "--------------"
+  sleep 2
+fi

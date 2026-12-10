@@ -12,8 +12,8 @@ launch --hold jjui
 new_tab Music
 launch --hold rmpc
 
-new_tab Mango
-cd ~/Code/mango/
+new_tab Umbriel
+cd ~/Code/umbriel/
 launch --hold jjui
 
 new_tab Noctalia

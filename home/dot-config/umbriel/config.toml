@@ -19,11 +19,6 @@ files = [
   "./umbriel-binds.toml",
   "./noctalia-binds.toml",
   "./layer-rules.toml",
-  "/run/current-system/sw/share/umbriel/effects/border/audio/effect.toml",
-  "/run/current-system/sw/share/umbriel/effects/animation/reveal/effect.toml",
-  "/run/current-system/sw/share/umbriel/effects/animation/workspace_wipe/effect.toml",
-  "/run/current-system/sw/share/umbriel/effects/cursor/glow/effect.toml",
-  "/run/current-system/sw/share/umbriel/effects/cursor/trail-path/effect.toml",
   "/run/current-system/sw/share/umbriel/effects/cursor/trail/effect.toml",
   "/run/current-system/sw/share/umbriel/effects/animation/squash/effect.toml",
 ]
@@ -88,7 +83,7 @@ autostart = [
 mode = "2560x1440@165.080"
 # position = [0, 0]
 # scale = 1.25
-vrr = "always"
+# vrr = "always"
 # hdr = "auto"
 # sdr_transfer = "gamma22" # Or "srgb" for piecewise SDR decoding in HDR.
 
@@ -161,7 +156,7 @@ radius = 3
 # "Mod+Alt+E" = "effect-border-reset"
 #
 [effects]
-border = "audio"
+# border = "audio"
 cursor = "trail"
 # Draw the border on every decorated, non-urgent, non-fullscreen window, not
 # just the focused one (overview cards included).
@@ -180,7 +175,7 @@ cursor = "trail"
 
 [input.cursor]
 hide_when_typing = true
-hide_timeout_ms  = 5000
+# hide_timeout_ms  = 60000
 
 [input.keyboard]
 numlock_toggle = true
@@ -281,11 +276,11 @@ effect = "squash"
 
 # Optional live workspace reveal (see docs/user/animation.md).
 # Add the bundled effects/animation/workspace_wipe/effect.toml to your includes.
-[animation.workspaces]
-style       = "reveal"         # Default: "slide"
-effect      = "workspace_wipe"
-duration_ms = 400
-curve       = "easeout"
+# [animation.workspaces]
+# style       = "reveal"         # Default: "slide"
+# effect      = "workspace_wipe"
+# duration_ms = 400
+# curve       = "easeout"
 
 # Shade over a window while a modal dialog is attached to it.
 # [animation.dialogs]

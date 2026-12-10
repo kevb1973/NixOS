@@ -30,8 +30,8 @@
 
 # Focus and movement
 "Mod+Left"        = "window-focus-left"
-"Mod+Down"        = "window-focus-down"
-"Mod+Up"          = "window-focus-up"
+"Mod+Down"        = "window-focus-or-workspace-down"
+"Mod+Up"          = "window-focus-or-workspace-up"
 "Mod+Right"       = "window-focus-right"
 "Mod+H"           = "window-focus-left"
 "Mod+J"           = "window-focus-down"
@@ -62,18 +62,21 @@
 "Mod+Ctrl+Period" = "window-consume-from-right"
 # Needs layout.mode = "dwindle".
 # "Mod+Alt+T" = "layout-toggle-split"
-# "Mod+W"         = { action = "column-toggle-tabbed", repeat = false }
-"Mod+Alt+Right" = "column-focus-tab-next"
-"Mod+Alt+Left"  = "column-focus-tab-previous"
-"Mod+WheelUp"   = "window-focus-left"
-"Mod+WheelDown" = "window-focus-right"
-"Mod+Tab"       = { action = "overview-toggle", repeat = false }
+"Mod+Alt+T"           = { action = "column-toggle-tabbed", repeat = false }
+"Mod+Alt+Right"       = "column-focus-tab-next"
+"Mod+Alt+Left"        = "column-focus-tab-previous"
+"Mod+Alt+Shift+Right" = "column-move-tab-next"
+"Mod+Alt+Shift+Left"  = "column-move-tab-previous"
+"Mod+WheelUp"         = "window-focus-left"
+"Mod+WheelDown"       = "window-focus-right"
+"Mod+Tab"             = { action = "overview-toggle", repeat = false }
 
 # Workspaces
 # Move the whole workspace, retaining its name, layout, and windows.
 # "Mod+Ctrl+Page_Down" = "workspace-move-to-output-next"
 # "Mod+Ctrl+Page_Up" = "workspace-move-to-output-previous"
 # "Mod+Ctrl+W" = "workspace-move-to-output current WEB --output DP-1"
+"Mod+Grave"   = "window-focus-last"
 "Mod+1"       = "workspace-switch --index 1"
 "Mod+2"       = "workspace-switch --index 2"
 "Mod+3"       = "workspace-switch --index 3"

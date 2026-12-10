@@ -1,0 +1,20 @@
+
+[[scratchpad]]
+name             = "music"
+spawn_when_empty = "spotify"
+hide_when_empty  = true
+
+[[scratchpad]]
+name             = "kpat"
+spawn_when_empty = "kpat"
+hide_when_empty  = true
+
+[[scratchpad]]
+name             = "calc"
+spawn_when_empty = "qalculate-gtk"
+hide_when_empty  = true
+
+[[scratchpad]]
+name             = "notes"
+spawn_when_empty = "plus.silverbullet.desktop"
+hide_when_empty  = true

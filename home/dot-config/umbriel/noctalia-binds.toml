@@ -1,0 +1,28 @@
+[keybinds]
+"MOD+b"       = { action = "spawn noctalia msg bar-toggle", repeat = false }
+"MOD+m"       = { action = "spawn noctalia msg panel-toggle control-center media", repeat = false }
+"MOD+P"       = { action = "spawn noctalia msg panel-toggle launcher /wall", repeat = false }
+"MOD+Shift+P" = { action = "spawn noctalia msg wallpaper-set color:#15212f", repeat = false }
+"Super+s"     = { action = "spawn noctalia msg screenshot-region", repeat = false }
+"MOD+w"       = { action = "spawn noctalia msg panel-toggle control-center weather", repeat = false }
+"MOD+SHIFT+w" = { action = "spawn noctalia msg panel-toggle control-center calendar", repeat = false }
+"MOD+q"       = { action = "spawn noctalia msg panel-toggle session", repeat = false }
+# "MOD+period"           = { action = "spawn noctalia msg settings-toggle", repeat = false }
+"MOD+SHIFT+m"          = { action = "spawn noctalia msg panel-toggle control-center system", repeat = false }
+"MOD+SHIFT+n"          = { action = "spawn noctalia msg panel-toggle noctalia/notes:panel", repeat = false }
+"MOD+c"                = { action = "spawn noctalia msg panel-toggle clipboard", repeat = false }
+"MOD+u"                = { action = "spawn noctalia msg panel-toggle avivbintangaringga/nix-monitor:panel", repeat = false }
+"MOD+SHIFT+c"          = { action = "spawn noctalia msg clipboard-clear", repeat = false }
+"MOD+SHIFT+t"          = { action = "spawn noctalia msg theme-mode-toggle", repeat = false }
+"MOD+z"                = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
+"MOD+SHIFT+z"          = { action = "spawn noctalia-script-launcher", repeat = false }
+"MOD+a"                = { action = "spawn noctalia msg panel-toggle control-center notifications", repeat = false }
+"MOD+SHIFT+a"          = { action = "spawn noctalia msg notification-clear-history", repeat = false }
+"MOD+d"                = { action = "spawn noctalia msg notification-clear-active", repeat = false }
+"MOD+t"                = { action = "spawn kitty clock-rs stopwatch", repeat = false }
+"XF86AudioLowerVolume" = { action = "spawn noctalia msg volume-down 1", repeat = false }
+"XF86AudioMute"        = { action = "spawn noctalia msg volume-mute", repeat = false }
+"XF86AudioRaiseVolume" = { action = "spawn noctalia msg volume-up 1", repeat = false }
+"MOD+KP_7"             = { action = "spawn noctalia msg media toggle", repeat = false }
+"MOD+KP_8"             = { action = "spawn noctalia msg media previous", repeat = false }
+"MOD+KP_9"             = { action = "spawn noctalia msg media next", repeat = false }

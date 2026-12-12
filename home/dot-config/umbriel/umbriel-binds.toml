@@ -13,6 +13,7 @@
 "Mod+Shift+KP_Add" = { action = "zoom-reset", repeat = false }
 "Mod+KP_Subtract"  = { action = "zoom-out", repeat = true }
 "Mod+KP_Divide"    = { action = "dpms-off", repeat = false }
+"Mod+bracketright" = { action = "spawn umbriel_layout_switcher", repeat = false }
 "Mod+Escape"       = { action = "spawn wl-kbptr -o modes=floating,click -o mode_floating.source=detect -o mode_click.button=left", repeat = false }
 "SUPER+N"          = { action = "spawn kitty --detach --app-id=remind_tui -- remind_tui", repeat = false }
 

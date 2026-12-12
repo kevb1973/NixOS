@@ -1,0 +1,12 @@
+#!/usr/bin/env sh
+# Uses Noctalia dmenu support for shell integrated menu
+selection=$(printf \
+  "
+scrolling
+dwindle
+master
+stacking
+" | noctalia dmenu -p "Choose Layout")
+
+layout="$(echo "$selection" | awk '{print $1}')"
+[ -n "$layout" ] && umbriel msg workspace-set-layout "$layout"

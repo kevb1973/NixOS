@@ -36,8 +36,8 @@ autostart = [
   "noctalia",
   "zen-beta",
   "kanata-tray",
-  "kitty --app-id=kitty-session --session ~/.config/kitty/default.kitty-session",
   "neovide",
+  "kitty --app-id=kitty-session --session ~/.config/kitty/default.kitty-session",
 ]
 # xwayland = false
 # Sharp X11 apps and games on scaled outputs; they see physical resolutions.
@@ -80,7 +80,8 @@ autostart = [
 # https://docs.noctalia.dev/umbriel/outputs/
 #
 [output.DP-3]
-mode = "2560x1440@165.080"
+mode       = "2560x1440@165.080"
+workspaces = 9
 # position = [0, 0]
 # scale = 1.25
 # vrr = "always"

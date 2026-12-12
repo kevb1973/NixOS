@@ -32,9 +32,28 @@ default_focused  = false
 default_pinned   = true
 
 [[window_rule]]
-match.app_id     = "^zen-beta$"
-match.is_alone   = true
-default_maximize = true
+match.app_id      = "^zen-beta$"
+match.at_startup  = true
+default_workspace = 1
+default_maximize  = true
+
+[[window_rule]]
+match.app_id = "kitty-session"
+# match.at_startup  = true
+default_workspace = 2
+default_maximize  = true
+
+[[window_rule]]
+match.app_id = "^neovide$"
+# match.at_startup  = true
+default_workspace = 2
+default_maximize  = true
+
+[[window_rule]]
+match.app_id             = "^zen-beta$"
+match.title              = "^Settings$"
+default_floating_size_px = { width = 1200, height = 1370 }
+default_floating         = true
 
 [[window_rule]]
 match.app_id     = "^zen-beta$"
@@ -44,11 +63,11 @@ match.is_alone   = false
 default_maximize = true
 
 [[window_rule]]
-match.app_id     = "^zen-beta$"
-match.title      = "^Extension: $"
-default_floating = true
-match.is_alone   = false
-default_maximize = false
+match.app_id             = "^zen-beta$"
+match.title              = "^Extension:.*$"
+default_floating         = true
+default_floating_size_px = { width = 600, height = 600 }
+default_position         = { x = 0, y = 0, anchor = "center" }
 
 [[window_rule]]
 match.app_id       = "qalculate-gtk"
@@ -74,17 +93,6 @@ default_floating_size_px = { width = 600, height = 450 }
 match.app_id             = "float"
 default_floating         = true
 default_floating_size_px = { width = 600, height = 450 }
-
-[[window_rule]]
-match.title              = "^Noctalia Settings$"
-default_floating         = true
-default_floating_size_px = { width = 1200, height = 1300 }
-
-[[window_rule]]
-match.app_id             = "^zen-beta$"
-match.title              = "^Settings$"
-default_floating_size_px = { width = 1200, height = 1370 }
-default_floating         = true
 
 [[window_rule]]
 match.app_id             = "^silverbullet$"

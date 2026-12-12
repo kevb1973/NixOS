@@ -117,7 +117,7 @@
         nixd
         nnn
         nodejs # For LazyVim Mason
-        nvtopPackages.amd # htop for video cards
+        nvtop # htop for video cards
         # ollama-vulkan
         optnix
         p7zip

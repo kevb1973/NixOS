@@ -26,6 +26,7 @@ Noctalia Start
 Noctalia Stop
 Timer
 Open Directory (gui)
+Health Knowledgebase
 EOF
 )
 
@@ -99,6 +100,9 @@ case "$selection" in
   ;;
 "Edit Script Launcher")
   kitty --detach --app-id floater -- nvim ~/.local/bin/noctalia-script-launcher
+  ;;
+"Health Knowledgebase")
+  ~/Code/health-knowledgebase/Health-Knowledgebase.bin
   ;;
 *)
   exit 0

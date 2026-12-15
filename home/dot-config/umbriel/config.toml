@@ -39,6 +39,7 @@ autostart = [
   "neovide",
   "kitty --app-id=kitty-session --session ~/.config/kitty/default.kitty-session",
 ]
+show_cheatsheet = false
 # xwayland = false
 # Sharp X11 apps and games on scaled outputs; they see physical resolutions.
 # xwayland_native_resolution = true

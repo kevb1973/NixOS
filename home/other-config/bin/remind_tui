@@ -14,7 +14,7 @@ gum style --border double --align center --width 50 --margin "1 2" 'Create a Rem
 
 # Prompt for message, pre-set if $MESSAGE exists
 TITLE=$(gum input --prompt "Title: " --char-limit 40 --width 40 --placeholder="" --value="$TITLE")
-MESSAGE=$(gum write --header "$TITLE:" --width 40 --height 2 --placeholder="" --value="$MESSAGE")
+MESSAGE=$(gum write --header "$TITLE:" --width 50 --char-limit 40 --height 2 --placeholder="" --value="$MESSAGE")
 TIME=$(gum input --prompt "Date/Time: " --width 0 --placeholder="hh:mm(am/pm) mm/dd/yy or dayname")
 
 # Check if either MESSAGE or TIME are missing.. if so, warn and restart keeping existing message (if exists)

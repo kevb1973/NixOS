@@ -10,25 +10,27 @@ function at-rm -d "Interactively select and remove 'at' jobs using fzf with comm
     set -l jobs (string join \n $jobs_raw \
         | sort -k6,6n -k3,3M -k4,4n -k5,5 -k1,1n)
 
-    # Preview: last non-empty line from at -c
-    set -l preview_cmd '\
-        line=$(echo {} | sed "s/^[[:space:]]*//;s/[[:space:]]*$//"); \
-        id=$(echo "$line" | awk "{print \$1}" | grep -E "^[0-9]+$" || echo ""); \
-        if [ -n "$id" ]; then \
-            cmd=$(at -c "$id" 2>/dev/null | awk "NF > 0" | tail -n 1); \
-            if [ -n "$cmd" ]; then \
-                echo "$cmd" | fold -w 80 -s; \
-            else \
-                echo "(no non-empty command found)"; \
-            fi; \
-        else \
-            echo "Could not extract job ID from: $line"; \
-        fi'
+    # Preview: last non-empty line from at -c (written in fish, since fzf runs
+    # the preview string with $SHELL -c and $SHELL is fish here)
+    set -l preview_cmd '
+        set -l line (string trim -- {});
+        set -l id (string match -r "^[0-9]+" -- $line);
+        if test -n "$id"
+            set -l cmd (at -c $id 2>/dev/null | string match -rv "^\s*\$" | tail -n 1);
+            if test -n "$cmd"
+                echo $cmd | fold -w 80 -s;
+            else
+                echo "(no non-empty command found)";
+            end
+        else
+            echo "Could not extract job ID from: $line";
+        end
+    '
 
     set -l selected (string join \n $jobs | fzf --multi --height=~60% --border \
         --prompt="Select jobs to REMOVE (tab to multi-select) — sorted by soonest first: " \
         --preview="$preview_cmd" \
-        --preview-window=down:5:wrap)
+        --preview-window=down,5,wrap)
 
     if test -z "$selected"
         return 0

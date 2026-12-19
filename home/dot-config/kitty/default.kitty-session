@@ -20,6 +20,10 @@ new_tab Noctalia
 cd ~/Code/noctalia
 launch --hold jjui
 
+new_tab DMS
+cd ~/Code/dux-shell/
+launch --hold jjui
+
 new_tab Strata
 cd ~/Code/strata
 launch --hold jjui

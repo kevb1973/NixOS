@@ -5,12 +5,11 @@ set -euo pipefail
 
 selection=$(
   dms dmenu -p "Choose Script" <<'EOF'
-Noctalia Restart
-Update Noctalia
+DMS Restart
+Update DMS
 Update jjui
 Stopwatch
 Toggle System Dark/Light
-Open Directory (tui)
 Manage Scheduled Reminders (at-rm)
 Edit Script Launcher
 Color Picker
@@ -18,13 +17,11 @@ Fish Documentation (local)
 Mango Docs
 NixOS Docs
 Nixpkgs Docs
-Noctalia Docs
 Mixer (gui)
 Mixer (tui)
 Noctalia Start
 Noctalia Stop
 Timer
-Open Directory (gui)
 EOF
 )
 
@@ -50,18 +47,14 @@ case "$selection" in
   # kitty --detach markless /etc/nix/inputs/nixpkgs/doc/
   viv /etc/nix/inputs/nixpkgs/doc/
   ;;
-"Noctalia Docs")
-  # kitty --detach markless ~/Code/noctalia/docs/user/
-  viv ~/Code/noctalia/docs/user/
-  ;;
 "Mixer (gui)")
   pwvucontrol &
   ;;
 "Mixer (tui)")
   kitty --detach --app-id floater -- ncpamixer
   ;;
-"Noctalia Restart")
-  pkill noctalia && sleep 2 && noctalia -d
+"DMS Restart")
+  pkill dms && sleep 2 && dms run
   ;;
 "Noctalia Start")
   noctalia -d
@@ -69,8 +62,8 @@ case "$selection" in
 "Noctalia Stop")
   pkill noctalia
   ;;
-"Update Noctalia")
-  kitty --detach --app-id=floater -- nix profile upgrade noctalia
+"Update DMS")
+  kitty --detach --app-id=floater -- nix profile upgrade dux-shell
   ;;
 "Update jjui")
   kitty --detach --app-id floater -- nix profile upgrade jjui
@@ -85,13 +78,7 @@ case "$selection" in
   kitty --detach set_timer
   ;;
 "Toggle System Dark/Light")
-  noctalia msg theme-mode-toggle
-  ;;
-"Open Directory (tui)")
-  ~/.local/bin/zoxide-dmenu-nnn
-  ;;
-"Open Directory (gui)")
-  ~/.local/bin/zoxide-dmenu-nautilus
+  dms ipc call theme toggle
   ;;
 "Edit Script Launcher")
   kitty --detach --app-id floater -- nvim ~/.local/bin/noctalia-script-launcher

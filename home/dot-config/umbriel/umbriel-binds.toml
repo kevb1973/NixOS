@@ -16,18 +16,19 @@
 "Mod+bracketright" = { action = "spawn umbriel_layout_switcher", repeat = false }
 "Mod+Escape"       = { action = "spawn wl-kbptr -o modes=floating,click -o mode_floating.source=detect -o mode_click.button=left", repeat = false }
 "SUPER+N"          = { action = "spawn kitty --detach --app-id=remind_tui -- remind_tui", repeat = false }
+"MOD+T"            = { action = "spawn kitty clock-rs stopwatch", repeat = false }
 
 # Media, volume and brightness keys from any input device, routed through the
 # Noctalia shell so its OSDs show. Safe while the session is locked.
 # https://docs.noctalia.dev/noctalia/compositor-settings/umbriel
-"XF86AudioRaiseVolume"  = { action = "spawn noctalia msg volume-up", allow_when_locked = true }
-"XF86AudioLowerVolume"  = { action = "spawn noctalia msg volume-down", allow_when_locked = true }
-"XF86AudioMute"         = { action = "spawn noctalia msg volume-mute", allow_when_locked = true, repeat = false }
-"XF86AudioPlay"         = { action = "spawn noctalia msg media toggle", allow_when_locked = true, repeat = false }
-"XF86AudioNext"         = { action = "spawn noctalia msg media next", allow_when_locked = true }
-"XF86AudioPrev"         = { action = "spawn noctalia msg media previous", allow_when_locked = true }
-"XF86MonBrightnessUp"   = { action = "spawn noctalia msg brightness-up", allow_when_locked = true }
-"XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }
+# "XF86AudioRaiseVolume"  = { action = "spawn noctalia msg volume-up", allow_when_locked = true }
+# "XF86AudioLowerVolume"  = { action = "spawn noctalia msg volume-down", allow_when_locked = true }
+# "XF86AudioMute"         = { action = "spawn noctalia msg volume-mute", allow_when_locked = true, repeat = false }
+# "XF86AudioPlay"         = { action = "spawn noctalia msg media toggle", allow_when_locked = true, repeat = false }
+# "XF86AudioNext"         = { action = "spawn noctalia msg media next", allow_when_locked = true }
+# "XF86AudioPrev"         = { action = "spawn noctalia msg media previous", allow_when_locked = true }
+# "XF86MonBrightnessUp"   = { action = "spawn noctalia msg brightness-up", allow_when_locked = true }
+# "XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }
 
 # Focus and movement
 "Mod+Left"        = "window-focus-left"
@@ -70,7 +71,7 @@
 "Mod+Alt+Shift+Left"  = "column-move-tab-previous"
 "Mod+WheelUp"         = "window-focus-left"
 "Mod+WheelDown"       = "window-focus-right"
-"Mod+Tab"             = { action = "overview-toggle", repeat = false }
+"Mod"                 = { action = "overview-toggle", repeat = false }
 
 # Workspaces
 # Move the whole workspace, retaining its name, layout, and windows.

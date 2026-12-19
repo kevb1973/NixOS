@@ -15,7 +15,7 @@
     
     gc = {
       # Auto discard system generations
-      automatic = true; # Slows boot, but need to stop myself from deleting all generations!
+      automatic = true;
       dates = "daily";
       options = "--delete-older-than 1d";
     };

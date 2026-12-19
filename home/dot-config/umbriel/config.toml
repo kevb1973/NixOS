@@ -17,14 +17,15 @@ files = [
   "./scratchpads.toml",
   "./window-rules.toml",
   "./umbriel-binds.toml",
-  "./noctalia-binds.toml",
+  # "./noctalia-binds.toml",
+  "./dms-binds.toml",
   "./layer-rules.toml",
   "/run/current-system/sw/share/umbriel/effects/cursor/trail/effect.toml",
   "/run/current-system/sw/share/umbriel/effects/animation/squash/effect.toml",
 ]
 
-[include.optional]
-files = ["noctalia.toml"]
+# [include.optional]
+# files = ["noctalia.toml"]
 
 # ==============================================================================
 # General
@@ -33,7 +34,8 @@ files = ["noctalia.toml"]
 #
 [general]
 autostart = [
-  "noctalia",
+  # "noctalia",
+  "dms run",
   "zen-beta",
   "kanata-tray",
   "neovide",

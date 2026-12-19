@@ -9,4 +9,4 @@ version_check = false
 
 [templates.strata]
 input_path  = '~/.config/matugen/templates/strata-theme.toml'
-output_path = '~/.config/strata/themes/noctalia.toml'
+output_path = '~/.config/strata/themes/matugen.toml'

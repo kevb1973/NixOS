@@ -107,3 +107,11 @@
 # "Mod+Space"       = "scratchpad-toggle"
 # "Mod+Ctrl+Space"  = { action = "window-restore-from-scratchpad", repeat = false }
 # "Mod+Tab"         = "scratchpad-focus-next"
+
+# LGTV Controls
+"MOD+Delete"       = { action = "spawn lgtv system turnOff" }
+"MOD+SHIFT+Delete" = { action = "spawn lgtv wakeonlan" }
+"MOD+Prior"        = { action = "spawn lgtv audio setMute true" }
+"MOD+SHIFT+Prior"  = { action = "spawn lgtv audio setMute false" }
+"MOD+Next"         = { action = "spawn lgtv audio volumeDown" }
+"MOD+SHIFT+Next"   = { action = "spawn lgtv audio volumeUp" }

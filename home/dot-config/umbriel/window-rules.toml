@@ -32,10 +32,22 @@ default_focused  = false
 default_pinned   = true
 
 [[window_rule]]
-match.app_id      = "^zen-beta$"
-match.at_startup  = true
-default_workspace = 1
-default_maximize  = true
+match.app_id = "^zen-beta$"
+# The following can be uncommented after next update.
+# Then remove at_startup. Also remove next rule?
+# match.workspace = 1
+match.at_startup    = true
+default_workspace   = 1
+default_maximize    = true
+windowed_fullscreen = true
+
+[[window_rule]]
+match.app_id              = "^zen-beta$"
+match.is_maximized        = true
+border_width              = 0
+windowed_fullscreen       = true
+default_maximize_to_edges = true
+# border_color_focused = "#101418"
 
 [[window_rule]]
 match.app_id = "kitty-session"

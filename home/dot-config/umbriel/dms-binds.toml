@@ -5,8 +5,8 @@
 "MOD+P"       = { action = "spawn dms ipc call dankdash wallpaper", repeat = false }
 "Super+s"     = { action = "spawn dms screenshot region", repeat = false }
 "MOD+w"       = { action = "spawn dms ipc call dash toggle weather", repeat = false }
-"MOD+SHIFT+w" = { action = "spawn dms ipc panel-toggle control-center calendar", repeat = false }
-"MOD+q"       = { action = "spawn dms ipc panel-toggle session", repeat = false }
+"MOD+SHIFT+w" = { action = "spawn dms ipc call widget toggle clock", repeat = false }
+"MOD+q"       = { action = "spawn dms ipc call powermenu toggle", repeat = false }
 # "MOD+period"           = { action = "spawn dms ipc settings-toggle", repeat = false }
 "MOD+SHIFT+m" = { action = "spawn dms ipc panel-toggle control-center system", repeat = false }
 "MOD+c"       = { action = "spawn dms ipc call clipboard toggle", repeat = false }

@@ -7,7 +7,7 @@
 "MOD+w"       = { action = "spawn dms ipc call dash toggle weather", repeat = false }
 "MOD+SHIFT+w" = { action = "spawn dms ipc call widget toggle clock", repeat = false }
 "MOD+q"       = { action = "spawn dms ipc call powermenu toggle", repeat = false }
-# "MOD+period"           = { action = "spawn dms ipc settings-toggle", repeat = false }
+"MOD+KP_0"    = { action = "spawn dms ipc call settings toggle", repeat = false }
 "MOD+SHIFT+m" = { action = "spawn dms ipc panel-toggle control-center system", repeat = false }
 "MOD+c"       = { action = "spawn dms ipc call clipboard toggle", repeat = false }
 # "MOD+u"                = { action = "spawn dms ipc panel-toggle avivbintangaringga/nix-monitor:panel", repeat = false }

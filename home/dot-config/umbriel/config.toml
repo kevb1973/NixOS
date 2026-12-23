@@ -17,6 +17,8 @@ files = [
   "./scratchpads.toml",
   "./window-rules.toml",
   "./umbriel-binds.toml",
+  "./dms/cursor.toml",
+  "./dms/layout.toml",
   # "./noctalia-binds.toml",
   "./dms-binds.toml",
   "./layer-rules.toml",
@@ -96,8 +98,8 @@ workspaces = 9
 # Blur uses a smaller radius than the built-in default.
 # https://docs.noctalia.dev/umbriel/appearance/
 #
-[appearance.blur]
-radius = 3
+# [appearance.blur]
+# radius = 3
 
 # Optional title bar with modifier-free dragging and floating frame resizing.
 # [appearance.title_bar]

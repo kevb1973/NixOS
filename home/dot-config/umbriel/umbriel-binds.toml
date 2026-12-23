@@ -71,14 +71,14 @@
 "Mod+Alt+Shift+Left"  = "column-move-tab-previous"
 "Mod+WheelUp"         = "window-focus-left"
 "Mod+WheelDown"       = "window-focus-right"
-"Mod"                 = { action = "overview-toggle", repeat = false }
+"Mod+Grave"           = { action = "overview-toggle", repeat = false }
 
 # Workspaces
 # Move the whole workspace, retaining its name, layout, and windows.
 # "Mod+Ctrl+Page_Down" = "workspace-move-to-output-next"
 # "Mod+Ctrl+Page_Up" = "workspace-move-to-output-previous"
 # "Mod+Ctrl+W" = "workspace-move-to-output current WEB --output DP-1"
-"Mod+Grave"   = "window-focus-last"
+# "Mod+Grave"   = "window-focus-last"
 "Mod+1"       = "workspace-switch --index 1"
 "Mod+2"       = "workspace-switch --index 2"
 "Mod+3"       = "workspace-switch --index 3"

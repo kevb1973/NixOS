@@ -7,7 +7,7 @@ selection=$(
   dms dmenu -p "Choose Script" <<'EOF'
 DMS Restart
 Update DMS
-Update jjui
+Update Zen
 Stopwatch
 Toggle System Dark/Light
 Manage Scheduled Reminders (at-rm)
@@ -31,6 +31,9 @@ EOF
 case "$selection" in
 "Manage Scheduled Reminders (at-rm)")
   kitty --detach --app-id floater -- fish -c at-rm &
+  ;;
+"Update Zen")
+  kitty --detach --app-id float zen-browser-update
   ;;
 "Color Picker")
   hyprpicker -f hex -a
@@ -64,9 +67,6 @@ case "$selection" in
   ;;
 "Update DMS")
   kitty --detach --app-id=floater -- nix profile upgrade dux-shell
-  ;;
-"Update jjui")
-  kitty --detach --app-id floater -- nix profile upgrade jjui
   ;;
 "Fish Documentation (local)")
   zen-beta /run/current-system/sw/share/doc/fish/index.html

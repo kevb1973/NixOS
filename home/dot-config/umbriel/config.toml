@@ -16,7 +16,7 @@
 files = [
   "./scratchpads.toml",
   "./window-rules.toml",
-  "./umbriel-binds.toml",
+  "./binds.toml",
   "./dms/cursor.toml",
   "./dms/layout.toml",
   # "./noctalia-binds.toml",
@@ -288,10 +288,6 @@ effect = "squash"
 # duration_ms = 400
 # curve       = "easeout"
 
-# Shade over a window while a modal dialog is attached to it.
-# [animation.dialogs]
-# dim = 0.3
-#
 [animation.scratchpad]
 enabled = true
 curve   = "spring:1,800"

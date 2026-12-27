@@ -78,9 +78,7 @@
         gum # Script enhancer - use for remind_tui
         hydra-check # check build status.. hydra-check --channel unstable <pkg>
         hyprpicker # Simple color picker with zoom and hex preview
-        jjui
         jq
-        jujutsu
         kanata-with-cmd # Keyboard layers/mouse-keys
         kdePackages.kpat # Solitaire
         kdePackages.qt6ct
@@ -145,7 +143,7 @@
         super-productivity # Nice todo list.
         systemctl-tui # Manage systemd units
         tealdeer # Command line help 'tldr'
-        television # Similar to fzf. Using with nix-search-tv
+        # television # Similar to fzf. Using with nix-search-tv
         tombi # Newer TOML LS
         tree-sitter
         udiskie # For access to cli only. Service enabled in home-manager

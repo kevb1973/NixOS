@@ -73,11 +73,12 @@
       gnumake
       gsettings-desktop-schemas
       helix
+      jjui
+      jujutsu
       libcxxStdenv # Needed to build binaries for tree-sitter
       lua-language-server
       neovim
       nixfmt
-      nnn
       nvme-rs
       nvme-cli
       pciutils
@@ -86,7 +87,6 @@
       unar
       unzip
       usbutils
-      vifm-full
       virtiofsd
       wpa_supplicant_gui
       xdg-utils # for opening default programms when clicking links

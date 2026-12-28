@@ -15,7 +15,7 @@
 [include]
 files = [
   "./scratchpads.toml",
-  "./window-rules.toml",
+  "./dms/windowrules.toml",
   "./binds.toml",
   "./dms/cursor.toml",
   "./dms/layout.toml",
@@ -293,3 +293,7 @@ enabled = true
 curve   = "spring:1,800"
 dim     = 0.2
 blur    = false
+
+# DMS Include Configs
+[include.optional]
+files = ["dms/windowrules.toml"]

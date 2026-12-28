@@ -6,8 +6,8 @@ set -euo pipefail
 selection=$(
   dms dmenu -p "Choose Script" <<'EOF'
 DMS Restart
-Update DMS
 Update Zen
+Nix Profile Manager
 Stopwatch
 Toggle System Dark/Light
 Manage Scheduled Reminders (at-rm)
@@ -33,7 +33,7 @@ case "$selection" in
   kitty --detach --app-id floater -- fish -c at-rm &
   ;;
 "Update Zen")
-  kitty --detach --app-id float zen-browser-update
+  kitty --detach --app-id float-medium zen-browser-update
   ;;
 "Color Picker")
   hyprpicker -f hex -a
@@ -54,7 +54,7 @@ case "$selection" in
   pwvucontrol &
   ;;
 "Mixer (tui)")
-  kitty --detach --app-id floater -- ncpamixer
+  kitty --detach --app-id float-medium -- ncpamixer
   ;;
 "DMS Restart")
   pkill dms && sleep 2 && dms run
@@ -64,9 +64,6 @@ case "$selection" in
   ;;
 "Noctalia Stop")
   pkill noctalia
-  ;;
-"Update DMS")
-  kitty --detach --app-id=floater -- nix profile upgrade dux-shell
   ;;
 "Fish Documentation (local)")
   zen-beta /run/current-system/sw/share/doc/fish/index.html
@@ -81,7 +78,10 @@ case "$selection" in
   dms ipc call theme toggle
   ;;
 "Edit Script Launcher")
-  kitty --detach --app-id floater -- nvim ~/.local/bin/noctalia-script-launcher
+  kitty --detach --app-id float-large -- nvim ~/.local/bin/noctalia-script-launcher
+  ;;
+"Nix Profile Manager")
+  kitty --detach --app-id float-medium -- fish -c nix-profile-manager
   ;;
 *)
   exit 0
